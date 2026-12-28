@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Navbar with Hamburger Menu</title>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #222;
+      color: white;
+      padding: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .buttons a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    /* the checkbox is hidden, we only use it to remember open/closed */
+    #toggle {
+      display: none;
+    }
+
+    /* hamburger icon is hidden on big screens */
+    .hamburger {
+      display: none;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* MOBILE: screen 768px or smaller */
+    @media (max-width: 768px) {
+
+      /* show the hamburger icon */
+      .hamburger {
+        display: block;
+      }
+
+      /* hide the links by default */
+      .links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        text-align: center;
+      }
+
+      .links a {
+        display: block;
+        margin: 0;
+        padding: 12px;
+      }
+
+      /* when checkbox is checked, show the links */
+      #toggle:checked ~ .links {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">ShopEase</div>
+
+    <!-- hidden checkbox + label (the label is the ☰ icon) -->
+    <input type="checkbox" id="toggle">
+    <label for="toggle" class="hamburger">&#9776;</label>
+
+    <div class="links">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Categories</a>
+      <a href="#">Deals</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="buttons">
+      <a href="#">Cart</a>
+      <a href="#">Login</a>
+    </div>
+  </div>
+
+  <h3>Welcome to ShopEase!</h3>
+  <p>Your one-stop destination for all shopping needs.</p>
+
+</body>
+</html>

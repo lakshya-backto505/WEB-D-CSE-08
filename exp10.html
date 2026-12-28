@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-commerce Navbar</title>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    /* navbar: logo, links and buttons in one row */
+    .navbar {
+      display: flex;
+      justify-content: space-between;   /* spreads the 3 parts apart */
+      align-items: center;              /* centers them vertically */
+      background-color: #222;
+      color: white;
+      padding: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .buttons a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    /* MOBILE: screen 768px or smaller -> stack everything in a column */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+      .links a {
+        display: block;      /* each link on its own line */
+        margin: 8px 0;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">ShopEase</div>
+
+    <div class="links">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Categories</a>
+      <a href="#">Deals</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="buttons">
+      <a href="#">Cart</a>
+      <a href="#">Login</a>
+    </div>
+  </div>
+
+  <h3>Welcome to ShopEase!</h3>
+  <p>Your one-stop destination for all shopping needs.</p>
+
+</body>
+</html>

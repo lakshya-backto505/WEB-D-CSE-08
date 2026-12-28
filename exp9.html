@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Responsive Product Grid</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    /* grid with 4 equal columns (desktop) */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 15px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* grey box in place of a product image */
+    .image {
+      height: 80px;
+      background-color: lightgray;
+      line-height: 80px;
+    }
+
+    /* TABLET: screen 1024px or smaller -> 2 columns */
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* MOBILE: screen 600px or smaller -> 1 column */
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Responsive Product Grid</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div class="image">Product 1</div>
+      <h3>Product 1</h3>
+      <p>High-quality item with great features.</p>
+      <p><b>&#8377;499</b></p>
+    </div>
+
+    <div class="card">
+      <div class="image">Product 2</div>
+      <h3>Product 2</h3>
+      <p>Durable and stylish for daily use.</p>
+      <p><b>&#8377;799</b></p>
+    </div>
+
+    <div class="card">
+      <div class="image">Product 3</div>
+      <h3>Product 3</h3>
+      <p>Lightweight and comfortable.</p>
+      <p><b>&#8377;1,299</b></p>
+    </div>
+
+    <div class="card">
+      <div class="image">Product 4</div>
+      <h3>Product 4</h3>
+      <p>Trendy design with premium quality.</p>
+      <p><b>&#8377;999</b></p>
+    </div>
+  </div>
+
+</body>
+</html>
