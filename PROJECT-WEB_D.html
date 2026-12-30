@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon.in Clone</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e3e6e6;
+        }
+
+        /* MAIN NAVBAR */
+
+        .navbar {
+            height: 65px;
+            background: #131921;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 8px 15px;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #febd69;
+        }
+
+        .location {
+            font-size: 12px;
+            min-width: 110px;
+        }
+
+        .location strong {
+            font-size: 14px;
+        }
+
+        .search {
+            display: flex;
+            height: 40px;
+            flex: 1;
+            max-width: 750px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .search select {
+            width: 55px;
+            border: none;
+            background: #e6e6e6;
+            padding: 5px;
+        }
+
+        .search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .search button {
+            width: 50px;
+            border: none;
+            background: #febd69;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .nav-item {
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .nav-item strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .cart {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* SECOND NAVBAR */
+
+        .subnav {
+            height: 40px;
+            background: #232f3e;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 0 20px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .subnav a {
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            height: 350px;
+            background:
+            linear-gradient(to bottom, transparent 55%, #e3e6e6 100%),
+            url("https://images.unsplash.com/photo-1607082349566-187342175e2f?w=1600")
+            center/cover;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 35px;
+        }
+
+        .hero h1 {
+            color: #131921;
+            background: rgba(255,255,255,0.85);
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 28px;
+        }
+
+        /* PRODUCT GRID */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px;
+            margin-top: -90px;
+            position: relative;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            min-height: 350px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 18px;
+            color: #0f1111;
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card a {
+            display: inline-block;
+            color: #007185;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .card a:hover {
+            color: #c45500;
+            text-decoration: underline;
+        }
+
+        /* DEALS SECTION */
+
+        .deals {
+            background: white;
+            margin: 20px;
+            padding: 25px;
+        }
+
+        .deals h2 {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .deal-products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .deal {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .deal img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .discount {
+            display: inline-block;
+            background: #cc0c39;
+            color: white;
+            padding: 5px 8px;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+
+        .deal p {
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        .back {
+            background: #37475a;
+            color: white;
+            text-align: center;
+            padding: 17px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #131a22;
+            color: white;
+            padding: 40px 15%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .deal-products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .location {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                flex-wrap: wrap;
+                height: auto;
+            }
+
+            .search {
+                order: 5;
+                flex-basis: 100%;
+            }
+
+            .nav-item {
+                display: none;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+                margin-top: -50px;
+            }
+
+            .deal-products {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero {
+                height: 250px;
+            }
+
+            .hero h1 {
+                font-size: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MAIN NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            amazon<span>.in</span>
+        </div>
+
+        <div class="location">
+            Deliver to<br>
+            <strong>India</strong>
+        </div>
+
+        <div class="search">
+            <select>
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Books</option>
+            </select>
+
+            <input type="text"
+            placeholder="Search Amazon.in">
+
+            <button>⌕</button>
+        </div>
+
+        <div class="nav-item">
+            Hello, sign in
+            <strong>Account & Lists</strong>
+        </div>
+
+        <div class="nav-item">
+            Returns
+            <strong>& Orders</strong>
+        </div>
+
+        <div class="cart">
+            🛒 Cart
+        </div>
+
+    </header>
+
+    <!-- SECOND NAVBAR -->
+
+    <nav class="subnav">
+
+        <a href="#">☰ All</a>
+        <a href="#">Fresh</a>
+        <a href="#">MX Player</a>
+        <a href="#">Sell</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Today's Deals</a>
+        <a href="#">Mobiles</a>
+        <a href="#">Fashion</a>
+        <a href="#">Electronics</a>
+        <a href="#">Customer Service</a>
+
+    </nav>
+
+    <!-- HERO BANNER -->
+
+    <section class="hero">
+
+        <h1>Welcome to Amazon India</h1>
+
+    </section>
+
+    <!-- CATEGORY PRODUCTS -->
+
+    <section class="products">
+
+        <div class="card">
+
+            <h2>Revamp your home</h2>
+
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"
+            alt="Home decoration">
+
+            <a href="#">Explore more</a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Latest Electronics</h2>
+
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600"
+            alt="Electronics">
+
+            <a href="#">Explore electronics</a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Fashion Trends</h2>
+
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+            alt="Fashion">
+
+            <a href="#">Explore fashion</a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Gaming Accessories</h2>
+
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600"
+            alt="Gaming setup">
+
+            <a href="#">Explore gaming</a>
+
+        </div>
+
+    </section>
+
+    <!-- DEALS SECTION -->
+
+    <section class="deals">
+
+        <h2>Today's Best Deals</h2>
+
+        <div class="deal-products">
+
+            <div class="deal">
+
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                alt="Headphones">
+
+                <span class="discount">Up to 40% off</span>
+
+                <p>Wireless Headphones</p>
+
+                <div class="price">₹1,499</div>
+
+            </div>
+
+            <div class="deal">
+
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                alt="Watch">
+
+                <span class="discount">Up to 30% off</span>
+
+                <p>Smart Watches</p>
+
+                <div class="price">₹2,499</div>
+
+            </div>
+
+            <div class="deal">
+
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+                alt="Smartphone">
+
+                <span class="discount">Up to 25% off</span>
+
+                <p>Latest Smartphones</p>
+
+                <div class="price">₹12,999</div>
+
+            </div>
+
+            <div class="deal">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                alt="Shoes">
+
+                <span class="discount">Up to 50% off</span>
+
+                <p>Sports Shoes</p>
+
+                <div class="price">₹1,999</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <div class="back">
+        Back to top
+    </div>
+
+    <footer>
+
+        <h2>amazon.in</h2>
+
+        <p>
+            Conditions of Use & Sale |
+            Privacy Notice |
+            Interest-Based Ads
+        </p>
+
+        <p style="margin-top:15px;">
+            © 2026 Amazon Clone | Educational Project
+        </p>
+
+    </footer>
+
+</body>
+</html>
